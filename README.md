@@ -1,59 +1,60 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Citas Médicas MVP 
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Este proyecto es un MVP (Producto Mínimo Viable) desarrollado en Laravel para la gestión de citas en un consultorio médico. Cumple con la premisa principal: "Si no es más fácil que usar libreta o WhatsApp, la propuesta no cumple".
 
-## About Laravel
+## Instrucciones de Instalación
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Sigue estos pasos para ejecutar el proyecto en tu entorno local:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+1. **Clonar o descargar el proyecto:**
+   Abre tu terminal y navega hasta la carpeta del proyecto.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+2. **Instalar dependencias:**
+   Ejecuta el siguiente comando para instalar los paquetes de Laravel:
+   ```bash
+   composer install
 
-## Learning Laravel
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Configurar el entorno:
+Duplica el archivo .env.example y renómbralo a .env.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Bash
+cp .env.example .env
+Generar la clave de la aplicación:
 
-## Laravel Sponsors
+Bash
+php artisan key:generate
+Configurar la Base de Datos:
+Crea una base de datos en tu gestor MySQL (por ejemplo, citas_medicas). Luego, abre el archivo .env y actualiza las credenciales:
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Fragmento de código
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=citas_medicas
+DB_USERNAME=tu_usuario
+DB_PASSWORD=tu_contraseña
+Ejecutar las migraciones:
+Crea las tablas necesarias en la base de datos:
 
-### Premium Partners
+Bash
+php artisan migrate
+Levantar el servidor:
+Inicia el servidor local de desarrollo:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Bash
+php artisan serve
 
-## Contributing
+El proyecto estará disponible en: http://localhost:8000
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
 
-## Code of Conduct
+Explicación: ¿Por qué esta solución es simple?
+El diseño y la arquitectura de este MVP se centraron en la simplicidad extrema y la reducción de clics, pensando en un usuario con conocimientos técnicos nulos (como un recepcionista o un médico ocupado):
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Cero navegación compleja: No hay menús laterales, dashboards saturados ni reportes innecesarios. La pantalla de inicio tiene solo dos acciones claras y gigantes: "Agendar Cita" y "Ver Citas".
 
-## Security Vulnerabilities
+Diseño visual intuitivo ("Mobile First"): Se implementó una interfaz con botones grandes, iconografía clara y colores amigables. Además, el diseño es 100% responsivo, permitiendo al usuario gestionar las citas desde su celular con la misma facilidad que si mandara un mensaje.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Gestión de estado en un solo toque: En lugar de obligar al usuario a entrar a una pantalla de "edición" para marcar una cita como "Atendida" o "Cancelada", se implementó un selector rápido directamente en la tarjeta de la cita. El cambio se guarda automáticamente al seleccionarlo.
 
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Flujo directo: El formulario de creación pide estrictamente lo necesario (Nombre, Fecha y Hora). No hay configuraciones avanzadas ni expedientes que retrasen el proceso de agendar.
