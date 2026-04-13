@@ -3,19 +3,15 @@
 use App\Http\Controllers\CitaController;
 use App\Models\Cita;
 
-// Pantalla principal con los 2 botones
-Route::get('/', function () {
-    return view('welcome');
-});
+use App\Http\Controllers\AppointmentController;
 
-// Rutas para Agendar (Formulario y Guardar)
-Route::get('/agendar', [CitaController::class, 'create'])->name('citas.create');
-Route::post('/agendar', [CitaController::class, 'store'])->name('citas.store');
+// La raíz ahora es la agenda del día
+Route::get('/', [AppointmentController::class, 'index'])->name('home');
 
-// Rutas para Ver y Editar (Listado y Actualizar Estado)
-Route::get('/citas', [CitaController::class, 'index'])->name('citas.index');
-Route::patch('/citas/{cita}/estado', [CitaController::class, 'updateEstado'])->name('citas.updateEstado');
+Route::get('/agendar', [AppointmentController::class, 'create'])->name('appointments.create');
+Route::post('/agendar', [AppointmentController::class, 'store'])->name('appointments.store');
 
-// Rutas para Editar (Mostrar formulario y Actualizar datos)
-Route::get('/citas/{cita}/editar', [CitaController::class, 'edit'])->name('citas.edit');
-Route::put('/citas/{cita}', [CitaController::class, 'update'])->name('citas.update');
+Route::get('/cita/{appointment}/editar', [AppointmentController::class, 'edit'])->name('appointments.edit');
+Route::put('/cita/{appointment}', [AppointmentController::class, 'update'])->name('appointments.update');
+
+Route::patch('/cita/{appointment}/estado', [AppointmentController::class, 'updateStatus'])->name('appointments.status');

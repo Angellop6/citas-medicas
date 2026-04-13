@@ -21,5 +21,10 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+
+        // Llama a tu seeder de citas
+        $this->call([
+            AppointmentSeeder::class,
+        ]);
     }
 }
