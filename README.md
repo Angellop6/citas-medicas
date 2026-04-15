@@ -1,60 +1,97 @@
-# Citas Médicas MVP 
+Citas Médicas MVP - Gestión Clínica Simplificada
+Este es un Producto Mínimo Viable (MVP) desarrollado en Laravel diseñado para consultorios médicos. El objetivo principal es sustituir la libreta física y el uso de WhatsApp por un sistema digital fluido, moderno y libre de errores de organización.
 
-Este proyecto es un MVP (Producto Mínimo Viable) desarrollado en Laravel para la gestión de citas en un consultorio médico. Cumple con la premisa principal: "Si no es más fácil que usar libreta o WhatsApp, la propuesta no cumple".
+Características Principales
+Agenda Inteligente: Las citas se ordenan automáticamente (Pendientes > Atendidas > Canceladas).
 
-## Instrucciones de Instalación
+Indicador de Próxima Cita: Panel superior que muestra en tiempo real al siguiente paciente en turno basándose en la hora actual.
 
-Sigue estos pasos para ejecutar el proyecto en tu entorno local:
+Gestión de 1-Clic: Botones de acción rápida para marcar como "Atendida" o "Cancelada" sin cambiar de pantalla.
 
-1. **Clonar o descargar el proyecto:**
-   Abre tu terminal y navega hasta la carpeta del proyecto.
+Función de Revertir: Opción para deshacer cambios de estado accidentales.
 
-2. **Instalar dependencias:**
-   Ejecuta el siguiente comando para instalar los paquetes de Laravel:
-   ```bash
-   composer install
+Validación de Horarios: Evita el choque de dos citas en el mismo horario (emite una alerta visual en rojo).
 
+Diseño Responsivo: Interfaz minimalista compatible con tablets, smartphones y computadoras.
 
-Configurar el entorno:
-Duplica el archivo .env.example y renómbralo a .env.
+📋 Requisitos Previos
+Antes de comenzar, asegúrate de tener instalado:
 
+XAMPP (PHP 8.2 o superior).
+
+Composer.
+
+Git.
+
+🚀 Instalación Paso a Paso
+1. Clonar el Repositorio
+Abre tu terminal (o Git Bash) y ejecuta:
+
+Bash
+entrar a la carpeta donde se dese clonar el repocitorio
+en la terminar poner el comando
+git clone https://github.com/Angellop6/citas-medicas.git
+
+2. Configuración de XAMPP
+Abre el XAMPP Control Panel.
+
+Inicia los módulos Apache y MySQL.
+
+Entra a http://localhost/phpmyadmin.
+
+Crea una nueva base de datos llamada: citas_medicas.
+
+3. Instalación de Dependencias
+Dentro de la carpeta del proyecto en tu terminal, ejecuta:
+Bash
+composer install
+4. Configuración del Entorno
+Crea tu archivo de configuración:
 Bash
 cp .env.example .env
-Generar la clave de la aplicación:
-
-Bash
-php artisan key:generate
-Configurar la Base de Datos:
-Crea una base de datos en tu gestor MySQL (por ejemplo, citas_medicas). Luego, abre el archivo .env y actualiza las credenciales:
+Abre el archivo .env con un editor de texto (VS Code o Notepad) y asegúrate de que los datos de la base de datos coincidan con los de XAMPP:
 
 Fragmento de código
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_DATABASE=citas_medicas
-DB_USERNAME=tu_usuario
-DB_PASSWORD=tu_contraseña
-Ejecutar las migraciones:
-Crea las tablas necesarias en la base de datos:
+DB_USERNAME=root
+DB_PASSWORD=
+(Nota: En XAMPP, el usuario por defecto es root y la contraseña suele estar vacía).
+
+5. Preparación de la Aplicación
+Genera la clave de seguridad y ejecuta las migraciones junto con los datos de prueba (Seeders):
 
 Bash
-php artisan migrate
-Levantar el servidor:
-Inicia el servidor local de desarrollo:
+php artisan key:generate
+php artisan migrate:fresh --seed
+
+6. Ejecutar el Proyecto
+Inicia el servidor local de Laravel:
 
 Bash
 php artisan serve
+Ahora abre tu navegador y entra a: http://127.0.0.1:8000
 
-El proyecto estará disponible en: http://localhost:8000
+🛠️ Tecnologías Utilizadas
+Framework: Laravel 12.x
 
+Lenguaje: PHP 8.2
 
-Explicación: ¿Por qué esta solución es simple?
-El diseño y la arquitectura de este MVP se centraron en la simplicidad extrema y la reducción de clics, pensando en un usuario con conocimientos técnicos nulos (como un recepcionista o un médico ocupado):
+Base de Datos: MySQL (vía XAMPP)
 
-Cero navegación compleja: No hay menús laterales, dashboards saturados ni reportes innecesarios. La pantalla de inicio tiene solo dos acciones claras y gigantes: "Agendar Cita" y "Ver Citas".
+Frontend: Blade Templates, CSS3 (Custom Mobile-First)
 
-Diseño visual intuitivo ("Mobile First"): Se implementó una interfaz con botones grandes, iconografía clara y colores amigables. Además, el diseño es 100% responsivo, permitiendo al usuario gestionar las citas desde su celular con la misma facilidad que si mandara un mensaje.
+Iconos: FontAwesome 6
 
-Gestión de estado en un solo toque: En lugar de obligar al usuario a entrar a una pantalla de "edición" para marcar una cita como "Atendida" o "Cancelada", se implementó un selector rápido directamente en la tarjeta de la cita. El cambio se guarda automáticamente al seleccionarlo.
+📂 Estructura de Datos (Tabla appointments)
+id: Autoincrementable.
 
-Flujo directo: El formulario de creación pide estrictamente lo necesario (Nombre, Fecha y Hora). No hay configuraciones avanzadas ni expedientes que retrasen el proceso de agendar.
+patient_name: Nombre del paciente.
+
+date: Fecha de la cita.
+
+time: Hora programada.
+
+status: Estado de la cita (pending, attended, cancelled).

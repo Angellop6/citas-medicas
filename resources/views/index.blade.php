@@ -65,9 +65,9 @@
         </div>
         
         <div class="actions">
-            <a href="{{ route('appointments.edit', $app->id) }}" class="btn-icon btn-edit" title="Editar"><i class="fa-solid fa-pen"></i></a>
-            
             @if($app->status === 'pending')
+                <a href="{{ route('appointments.edit', $app->id) }}" class="btn-icon btn-edit" title="Editar"><i class="fa-solid fa-pen"></i></a>
+                
                 <form action="{{ route('appointments.status', $app->id) }}" method="POST" style="display:inline;">
                     @csrf @method('PATCH')
                     <input type="hidden" name="status" value="attended">

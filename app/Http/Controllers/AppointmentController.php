@@ -8,22 +8,29 @@ use Carbon\Carbon;
 
 class AppointmentController extends Controller
 {
-    // Pantalla Principal (Agenda)
-    // Pantalla Principal (Agenda)
+    // Pantalla Principal 
     public function index()
     {
-        // 1. Obtener todas las citas ordenando PRIMERO por estado (Pendientes arriba) y LUEGO por fecha y hora
+        // 1. Obtener todas las citas ordenando por estado y luego por fecha/hora
         $appointments = Appointment::orderByRaw("FIELD(status, 'pending', 'attended', 'cancelled')")
                                    ->orderBy('date', 'asc')
                                    ->orderBy('time', 'asc')
                                    ->get();
 
-        // 2. Obtener la "Próxima Cita" (La primera pendiente desde hoy en adelante)
+        $now = \Carbon\Carbon::now();
         $nextAppointment = Appointment::where('status', 'pending')
-                                      ->where('date', '>=', \Carbon\Carbon::today()->toDateString())
-                                      ->orderBy('date', 'asc')
-                                      ->orderBy('time', 'asc')
-                                      ->first();
+            ->where(function ($query) use ($now) {
+                // Citas de días futuros
+                $query->where('date', '>', $now->toDateString())
+                      // O citas de HOY, pero que la hora sea mayor o igual a la hora actual
+                      ->orWhere(function ($q) use ($now) {
+                          $q->where('date', '=', $now->toDateString())
+                            ->where('time', '>=', $now->toTimeString());
+                      });
+            })
+            ->orderBy('date', 'asc')
+            ->orderBy('time', 'asc')
+            ->first();
 
         return view('index', compact('appointments', 'nextAppointment'));
     }
@@ -31,7 +38,6 @@ class AppointmentController extends Controller
     public function create() { return view('create'); }
 
     // Guardar Cita con validación de horario
-    // Guardar Cita con validación de horario (CORREGIDO)
     public function store(Request $request)
     {
         $request->validate([
@@ -50,7 +56,6 @@ class AppointmentController extends Controller
             return back()->withErrors(['time' => 'El horario de las ' . $request->time . ' ya está ocupado para este día.'])->withInput();
         }
 
-        // AQUÍ ESTÁ LA SOLUCIÓN: Usamos only() en lugar de all()
         Appointment::create($request->only(['patient_name', 'date', 'time']));
         
         return redirect()->route('home');
@@ -63,7 +68,7 @@ class AppointmentController extends Controller
     {
         $request->validate(['patient_name' => 'required', 'date' => 'required', 'time' => 'required']);
 
-        // Validar horario ocupado, pero EXCLUYENDO la cita actual por si solo cambia el nombre
+        // Validar horario ocupado
         $ocupado = Appointment::where('date', $request->date)
                               ->where('time', $request->time)
                               ->where('id', '!=', $appointment->id)
@@ -78,7 +83,7 @@ class AppointmentController extends Controller
         return redirect()->route('home');
     }
 
-    // Actualizar solo el estado (botones de 1 clic)
+    // Actualizar solo el estado
     public function updateStatus(Request $request, Appointment $appointment)
     {
         $appointment->update(['status' => $request->status]);
